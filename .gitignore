@@ -1,0 +1,6 @@
+node_modules/
+npm-debug.log*
+.env
+lifequest.db
+lifequest-demo.db
+database/sessions.sqlite

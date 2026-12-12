@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LifeQuest | Your Life, Your Game</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="topbar">
+        <h1>⚔️ LifeQuest</h1>
+        <p>Your Life, Your Game, Your Legacy.</p>
+        <a id="mode-link" class="mode-link" href="/demo/">Try Demo</a>
+        <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false" aria-label="Turn sound on">Sound Off</button>
+    </header>
+
+
+    <main class="dashboard">
+        <div id="demo-banner" class="demo-banner" hidden>LIFEQUEST — DEMO MODE · This is a separate saved sample profile.</div>
+        <div id="dashboard-status" class="notice" role="status" aria-live="polite">Connecting to LifeQuest…</div>
+
+        <!-- PLAYER PROFILE -->
+        <section class="profile card">
+
+            <div>
+                <p class="label">PLAYER PROFILE</p>
+
+                <h2 id="username">Loading...</h2>
+
+                <p id="player-level" class="level-indicator">Level 1</p>
+            </div>
+
+            <div id="xp-section" class="xp-section">
+
+                <div class="xp-info">
+                    <span>XP to next level</span>
+                    <span id="xp-text">0 / 100 XP</span>
+                </div>
+
+                <div class="xp-bar" role="progressbar" aria-label="XP progress to next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div id="xp-fill"></div>
+                </div>
+                <p id="xp-detail" class="xp-detail">Reach 100 XP for your next level</p>
+
+            </div>
+
+        </section>
+
+        <section class="statistics-section" aria-labelledby="statistics-title">
+            <h2 id="statistics-title">📊 Player Statistics</h2>
+            <div id="statistics-grid" class="statistics-grid">
+                <p class="empty-state">Loading player statistics…</p>
+            </div>
+        </section>
+
+        <section class="charts-section" aria-labelledby="charts-title">
+            <h2 id="charts-title">📈 Progress Over Time</h2>
+            <div class="charts-grid">
+                <article class="chart-card"><h3>XP earned · last 7 days</h3><div id="chart-xp" class="chart-area"></div></article>
+                <article class="chart-card"><h3>Quest activity · last 7 days</h3><div id="chart-activity" class="chart-area"></div></article>
+                <article class="chart-card"><h3>Daily quest progress</h3><div id="chart-daily" class="chart-area"></div></article>
+                <article class="chart-card"><h3>Weekly quest progress</h3><div id="chart-weekly" class="chart-area"></div></article>
+            </div>
+        </section>
+
+
+        <!-- PLAYER STATS -->
+        <section class="stats">
+
+            <div class="card stat-card">
+                <h3>🔥 Current Streak</h3>
+                <p id="current-streak">0 Days</p>
+            </div>
+
+            <div class="card stat-card">
+                <h3>🏆 Longest Streak</h3>
+                <p id="longest-streak">0 Days</p>
+            </div>
+
+            <div class="card stat-card">
+                <h3>⭐ Total XP</h3>
+                <p id="total-xp">0 XP</p>
+            </div>
+
+        </section>
+
+
+        <!-- QUEST SECTION -->
+        <section class="quest-section">
+            <div class="quest-heading"><div><h2>⚔️ Quest Board</h2><p>Build momentum one mission at a time.</p></div><button id="create-quest-button" class="primary-action" type="button">＋ Create Quest</button></div>
+
+            <div class="quest-controls" aria-label="Filter quests">
+                <label class="search-control">⌕ <input id="quest-search" type="search" placeholder="Search quests…" aria-label="Search quest titles and descriptions"></label>
+                <label><span>Show</span><select id="quest-filter"><option value="all">All quests</option><option value="daily">Daily quests</option><option value="weekly">Weekly quests</option><option value="completed">Completed quests</option><option value="available">Available quests</option><option value="custom">Custom quests</option></select></label>
+                <label><span>Category</span><select id="category-filter"><option value="all">All categories</option><option>Health</option><option>Education</option><option>Fitness</option><option>Environment</option><option>Productivity</option><option>Social</option><option>Personal Development</option></select></label>
+                <label><span>Difficulty</span><select id="difficulty-filter"><option value="all">All difficulties</option><option>Easy</option><option>Medium</option><option>Hard</option><option>Legendary</option></select></label>
+            </div>
+
+            <h3 id="daily-heading">Daily Quests</h3>
+
+            <div id="daily-quests" class="quest-grid" aria-live="polite">
+                Loading daily quests...
+            </div>
+
+            <h3 id="weekly-heading">Weekly Quests</h3>
+
+            <div id="weekly-quests" class="quest-grid" aria-live="polite">
+                Loading weekly quests...
+            </div>
+
+        </section>
+
+        <section class="personal-quest-section" aria-labelledby="personal-quest-title">
+            <h2 id="personal-quest-title">🧭 Personal Quest Tracking</h2>
+            <div id="personal-quest-stats" class="personal-quest-grid"><p class="empty-state">Loading custom quest progress…</p></div>
+        </section>
+
+
+        <!-- ACHIEVEMENTS -->
+        <section class="achievement-section">
+
+            <h2>🏅 Achievements</h2>
+
+            <div id="achievements" class="achievement-grid" aria-live="polite">
+                Loading achievements...
+            </div>
+
+        </section>
+
+        <section class="history-section" aria-labelledby="history-title">
+            <h2 id="history-title">🕒 Recent Progress History</h2>
+            <ol id="progress-history" class="history-list">
+                <li class="empty-state">Loading recent activity…</li>
+            </ol>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>LifeQuest © 2026 | Level up your real life.</p>
+    </footer>
+
+    <div id="celebration-overlay" class="celebration-overlay" hidden>
+        <section class="celebration-panel" role="dialog" aria-modal="true" aria-labelledby="celebration-title">
+            <div id="celebration-particles" class="celebration-particles" aria-hidden="true"></div>
+            <div id="celebration-icon" class="celebration-icon" aria-hidden="true">✦</div>
+            <p id="celebration-eyebrow" class="celebration-eyebrow">ACHIEVEMENT UNLOCKED</p>
+            <h2 id="celebration-title">LEVEL UP!</h2>
+            <p id="celebration-detail" class="celebration-detail"></p>
+            <p id="celebration-copy" class="celebration-copy">Your journey continues. Keep growing!</p>
+            <button id="celebration-continue" class="celebration-continue" type="button">Continue to dashboard</button>
+        </section>
+    </div>
+
+    <div id="quest-modal" class="quest-modal" hidden>
+        <section class="quest-modal-panel" role="dialog" aria-modal="true" aria-labelledby="quest-modal-title">
+            <button id="quest-modal-close" class="modal-close" type="button" aria-label="Close quest form">×</button>
+            <p class="label">PERSONAL MISSION</p><h2 id="quest-modal-title">Create a Quest</h2>
+            <form id="quest-form">
+                <label>Quest title<input name="title" minlength="3" maxlength="80" required placeholder="e.g. Morning mobility" /></label>
+                <label>Description<textarea name="description" minlength="5" maxlength="500" required placeholder="What will you do to complete it?"></textarea></label>
+                <div class="form-row"><label>Category<select name="category" required><option>Health</option><option>Education</option><option>Fitness</option><option>Environment</option><option>Productivity</option><option>Social</option><option>Personal Development</option></select></label>
+                <label>Difficulty<select name="difficulty" id="quest-difficulty" required><option>Easy</option><option selected>Medium</option><option>Hard</option><option>Legendary</option></select></label></div>
+                <div class="form-row"><label>XP reward <small id="xp-range-hint">Suggested: 50 XP · allowed 20–100</small><input name="xpReward" type="number" min="20" max="100" step="1" value="50" required /></label>
+                <label>Frequency<select name="frequency" required><option>Daily</option><option>Weekly</option></select></label></div>
+                <label>Optional deadline<input name="deadline" type="date" /></label>
+                <p id="quest-form-error" class="form-error" role="alert" hidden></p>
+                <div class="modal-actions"><button id="quest-cancel" class="secondary-action" type="button">Cancel</button><button id="quest-save" class="primary-action" type="submit">Create Quest</button></div>
+            </form>
+        </section>
+    </div>
+
+
+    <!-- JAVASCRIPT CONNECTION -->
+    <script src="/script.js" defer></script>
+
+</body>
+</html>
