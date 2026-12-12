@@ -1,9 +1,11 @@
-const path = require('path');
 const initializeDatabase = require('./initializeDatabase');
+const getDatabasePath = require('./databasePath');
+const seedDevelopmentPlayer = require('./seedDevelopmentPlayer');
 
-const databasePath = path.join(__dirname, '..', 'lifequest.db');
-const db = initializeDatabase(databasePath);
+const databaseFile = getDatabasePath('lifequest.db');
+const db = initializeDatabase(databaseFile);
+seedDevelopmentPlayer(db);
 
-console.log(`LifeQuest real database connected: ${databasePath}`);
+console.log(`LifeQuest real database connected: ${databaseFile}`);
 
 module.exports = db;

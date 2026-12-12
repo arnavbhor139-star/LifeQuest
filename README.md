@@ -90,6 +90,16 @@ Quest creation and updates validate required text, category, difficulty, frequen
 - Demo progress persists when refreshed. Real and demo quests, XP, streaks, achievements, and analytics are isolated.
 - Demo Mode is a real saved sample, not a reset-on-refresh sandbox. Completing a demo quest changes the demo database only.
 
+## Optional internet hosting (Render)
+
+The repository includes `render.yaml` as a deployment blueprint. It runs the Express app and keeps both SQLite files under `/var/data`, which is configured as a persistent disk. The cloud databases start independently from local databases: Real Mode creates a generic development player if ID 1 is missing, while Demo Mode seeds its own Alex profile. Local SQLite files are not uploaded or copied.
+
+This blueprint selects Render's paid `starter` web service because its free web service does not support persistent disks. Check Render's current [pricing](https://render.com/pricing) before deploying; persistent storage is separately priced. Render documents that free services use an ephemeral filesystem and that SQLite files there are lost on restarts, while persistent disks are available on paid web services ([free service limitations](https://render.com/docs/free), [persistent disks](https://render.com/docs/disks)).
+
+The hosted app has no login. Anyone who can access its public URL can use the same shared Real and Demo profiles and change their progress. Do not use it to store private personal information. The Render terms prohibit use by people under 16; if that applies to you, ask a parent/guardian or college supervisor to review and manage any hosting account rather than creating one yourself ([Render terms](https://render.com/terms)).
+
+To deploy after reviewing those conditions, push this project to GitHub, create a Render Blueprint from that repository, and review the selected service and disk before confirming deployment. Render provides a public `onrender.com` address for web services. The deployment creates a new cloud database; it does not import your local player data.
+
 ## Install and run on Windows
 
 Open PowerShell or the VS Code terminal and run:

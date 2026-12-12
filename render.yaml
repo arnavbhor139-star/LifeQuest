@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: lifequest
+    runtime: node
+    plan: starter
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /ping
+    envVars:
+      - key: LIFEQUEST_DATA_DIR
+        value: /var/data
+    disk:
+      name: lifequest-data
+      mountPath: /var/data
+      sizeGB: 1
